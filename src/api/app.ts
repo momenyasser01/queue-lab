@@ -1,8 +1,8 @@
 import Fastify from 'fastify'
-import type { Pool } from '../db/pool.js'
+import type { Queryable } from '../db/pool.js'
 
 type Deps = {
-  pool: Pick<Pool, 'query'>
+  pool: Queryable
   logger?: boolean
 }
 
