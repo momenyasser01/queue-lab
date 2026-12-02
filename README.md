@@ -1,12 +1,12 @@
 # queue-lab
 
-Benchmarking a hand-written PostgreSQL queue (`FOR UPDATE SKIP LOCKED`) against BullMQ + Redis behind one shared `JobQueue` interface. See [docs/system-design.md](docs/system-design.md).
+Benchmarking three durable job queues behind one shared `JobQueue` interface: a hand-written PostgreSQL queue (`FOR UPDATE SKIP LOCKED`), BullMQ + Redis, and AWS SQS, on CPU-bound (video transcoding) and IO-bound (document processing) workloads. See [docs/system-design.md](docs/system-design.md).
 
 Results coming.
 
 ## Stack
 
-Node.js 24, TypeScript (functional style, no classes), Fastify, `pg`, BullMQ, Vitest.
+Node.js 24, TypeScript (functional style, no classes), Fastify, `pg`, BullMQ, AWS SDK (SQS, S3), Vitest. Object storage is AWS S3, with SeaweedFS locally.
 
 ## Getting started
 
